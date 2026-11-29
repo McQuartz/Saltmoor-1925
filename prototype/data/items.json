@@ -460,7 +460,7 @@
    {
     "n": "Lauschen",
     "c": 1,
-    "poison": 3,
+    "poison": 4,
     "draw": 1
    }
   ]
@@ -749,7 +749,7 @@
     "c": 2,
     "atk": 4,
     "all": true,
-    "poison": 3
+    "poison": 5
    }
   ]
  },
@@ -1276,7 +1276,7 @@
      "op": "status",
      "to": "all",
      "status": "poison",
-     "v": 3
+     "v": 4
     }
    ]
   },
@@ -1285,7 +1285,7 @@
    {
     "n": "Ring drehen",
     "c": 1,
-    "poison": 3,
+    "poison": 4,
     "behalten": true
    }
   ]
@@ -1994,7 +1994,7 @@
    {
     "n": "Schwelen",
     "c": 1,
-    "poison": 4,
+    "poison": 5,
     "blk": 3
    }
   ]
