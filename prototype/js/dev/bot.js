@@ -88,7 +88,7 @@ const Bot={
   case'kraemer':{if(S.shop&&S.shop.masken&&S.masken&&!S.masken.schuld&&S.bag.includes(null)){let bi=-1,bv=-1;S.shop.items.forEach((o,i)=>{if(o.sold||o.tausch)return;const v=this.wertItem({id:o.id,uid:-1});if(v>bv){bv=v;bi=i;}});if(bi>=0)Wuerze.anschreiben(bi);} /* Zugabe: er schreibt das beste Stück an */
    if(S.shop.art==='tausch'){S.shop.items.forEach((o,i)=>{if(o.sold)return;let wl=null,wv=1e9;S.bag.forEach((it,b)=>{if(it){const w=this.wertItem(it);if(w<wv){wv=w;wl='bag:'+b;}}});if(wl&&this.wertItem({id:o.id,uid:-1})>wv+3){S.sel=wl;buy(i);}});S.sel=null;}
    const rest=this.profil&&this.profil.gold_rest&&['gold_schaden','gold_block','faehrgeld','gold_energie'].some(t=>passive(t).length)?this.profil.gold_rest:0; // Goldreserve des Profils, sobald Gold im Kampf zählt (Kollekte)
-   if(S.hp<maxHp()*.75&&!S.shop.heal&&S.gold>=BAL.shop.heal.price)buy('heal');
+   while(S.hp<maxHp()*.75&&!S.shop.heal&&S.gold>=healPreis(S.shop)+rest)buy('heal');
    {const i=(S.shop.hg||[]).findIndex(o=>!o.sold&&S.gold>=o.price+15+rest&&this.hgWert(o.id)>4);if(i>=0){kaufeHandgriff(i);break;}}S.shop.items.map((o,i)=>[o,i]).sort((a,b)=>(ITEMS[b[0].id].rare?1:0)-(ITEMS[a[0].id].rare?1:0)).forEach(([o,i])=>{const eigen=this.profil&&(this.profil.items||[]).includes(o.id);if(!o.sold&&S.gold>=o.price+(eigen?0:rest)&&S.bag.includes(null))buy(i);});this.ausruesten();leaveNode();break;}
   case'kraemer_streichen':kraemerStrike(null);break;
   case'werkstatt':{const cand=[...S.bag.map((it,i)=>it?'bag:'+i:null),...AREAS.flatMap(a=>S.areas[a].map((it,i)=>it?a+':'+i:null))].filter(Boolean);let done=false;

@@ -164,7 +164,8 @@
     "kampf",
     "kampf_schwer",
     "kampf_schwer",
-    "ereignis"
+    "ereignis",
+    "kraemer"
    ],
    "wege": [
     2,
@@ -233,7 +234,7 @@
    ],
    "_doc": "Akt V vor dem Finale: Rast oder ein Ereignis des Akt-V-Bioms (sonst kämen Pforte, Ufer und Waage nie zu ihren Ereignissen)"
   },
-  "_doc_spieltest": "Spieltest 2026-11-10: mehr Kämpfe auf der Karte (vorher etwa 27 % der Knoten). e1/e2/e5 mit mehr Kampf, e4 öfter schwer, e3/e6 behalten Rast/Werkstatt sicher, dazu Kampf als Alternative."
+  "_doc_spieltest": "Spieltest 2026-11-10: mehr Kämpfe auf der Karte (vorher etwa 27 % der Knoten). e1/e2/e5 mit mehr Kampf, e4 öfter schwer, e3/e6 behalten Rast/Werkstatt sicher, dazu Kampf als Alternative. Balancing 2026-11-29: e4 kann auch ein Krämer sein (mehr Gelegenheit, Gold auszugeben)."
  },
  "kaempfe": {
   "_doc": "Zahl der Gegner je Akt (Index 0 = Akt I) und Ebene. kampf_schwer: einer mehr und ein seltenes Item in der Auswahl.",

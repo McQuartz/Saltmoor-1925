@@ -187,8 +187,10 @@ const SPIEGEL={F:'W',W:'F',E:'V',V:'E',S:'B',B:'S',G:'L',L:'G'};
 function spiegelItem(id){const D=ITEMS[id];if(!D||D.spiegel)return id;const nid='sp_'+id;if(!ITEMS[nid]){const nd=JSON.parse(JSON.stringify(D));nd.st=(D.st||[]).map(k=>SPIEGEL[k]||k);(nd.cards||[]).forEach(c=>{if(c.st)c.st=c.st.map(k=>SPIEGEL[k]||k);});nd.n=D.n+', gespiegelt';nd.spiegel=id;nd.bases=[id];nd.nodrop=true;ITEMS[nid]=nd;S.custom[nid]=nd;}return nid;}
 // Leihgaben des Bibliothekars gehen beim nächsten Akt zurück
 function leiheZurueck(){const weg=[];besitz().forEach(b=>{if(b.it.leihe!=null&&b.it.leihe<S.akt){weg.push(def(b.it).n);setAt(b.loc,null);}});if(weg.length){Bus.emit('toast',{a:'ZURÜCKGEGEBEN',b:weg.join(', ')});log('Leihgabe zurück: '+weg.join(', '));}}
+// Balancing 2026-11-29: Laudanum mehrmals je Krämer (balance.json → shop.heal.max), jedes Mal um shop.heal.plus teurer. Gold lag am Ende ungenutzt herum, weil der Rucksack voll war
+function healPreis(sh){const H=BAL.shop.heal;return H.price+(H.plus||0)*((sh&&sh.healN)||0);}
 function buy(i){const H=BAL.shop.heal;const sh=S.shop;if(!sh)return;
- if(i==='heal'){if(sh.heal||S.gold<H.price){Bus.emit('bad',{a:'ZU WENIG GOLD',b:''});return;}S.gold-=H.price;S.stats.goldAus=(S.stats.goldAus||0)+H.price;sh.heal=true;netzTat('kaufen');healP(H.v,'Krämer: Laudanum');Bus.emit('changed');return;}
+ if(i==='heal'){const hp=healPreis(sh);if(sh.heal||S.gold<hp){Bus.emit('bad',{a:'ZU WENIG GOLD',b:''});return;}S.gold-=hp;S.stats.goldAus=(S.stats.goldAus||0)+hp;sh.healN=(sh.healN||0)+1;if(sh.healN>=(H.max||1))sh.heal=true;netzTat('kaufen');healP(H.v,'Krämer: Laudanum');Bus.emit('changed');return;}
  if(i==='strike'){if(sh.strike||S.gold<BAL.shop.streichen_preis){Bus.emit('bad',{a:'ZU WENIG GOLD',b:''});return;}S.phase='kraemer_streichen';Bus.emit('changed');return;}
  const o=sh.items[+i];if(!o||o.sold)return;
  if(o.tausch){const gabe=S.sel&&getAt(S.sel);if(!gabe){Bus.emit('bad',{a:'GABE GEGEN GABE',b:'Wähl unten zuerst ein Item, das du hergibst.'});return;}const gn=def(gabe).n;setAt(S.sel,null);S.sel=null;o.sold=true;giveItem(o.id,`Getauscht gegen ${gn}`);Bus.emit('pick');Bus.emit('toast',{a:'GETAUSCHT',b:`${gn} → ${ITEMS[o.id].n}`});Bus.emit('changed');return;}

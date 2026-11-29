@@ -8,11 +8,12 @@
  "max_slots": 4,
  "bag_size": 5,
  "victory_heal_pct": 0.15,
+ "_doc_gold": "Balancing 2026-11-29: Kampfgold etwa ein Drittel weniger (vorher min 12, max 20, je Gegner 3, Wächter 40). Am Ende lagen 254 bis 285 Gold ungenutzt herum.",
  "gold_per_victory": {
-  "min": 12,
-  "max": 20,
-  "per_enemy": 3,
-  "waechter": 40,
+  "min": 8,
+  "max": 13,
+  "per_enemy": 2,
+  "waechter": 30,
   "boss": 0
  },
  "enemy_scaling": {
@@ -44,16 +45,19 @@
    34
   ],
   "rare_price": 55,
+  "_doc_heal": "Balancing 2026-11-29: Laudanum bis zu max-mal je Krämer, jedes Mal um plus teurer (vorher einmal). reliquie_chance 0,15 auf 0,5.",
   "heal": {
    "price": 15,
-   "v": 15
+   "v": 15,
+   "max": 3,
+   "plus": 10
   },
   "streichen_preis": 30,
   "verkauf_anteil": 0.4,
   "hg_preis": 38,
   "hg_preis_selten": 60,
   "hg_entfernen": 25,
-  "reliquie_chance": 0.15,
+  "reliquie_chance": 0.5,
   "reliquie_preis": 140
  },
  "forge": {
@@ -131,6 +135,7 @@
   "chance": 0.5,
   "ersetzt": 2
  },
+ "tiefe": {"_doc": "Balancing 2026-11-29: Seitenwechsel kam fast nie (unter 1 % der Runs). blick_zaehlt: Hinsehen zählt einmal je Akt als Nachgeben. zeichen_ab: so oft nachgeben, dann liegt Das Zeichen im Deck.", "blick_zaehlt": true, "zeichen_ab": 2},
  "panzer": {"_doc": "Auftrag 3, Fix 7: Boss im unverw-Schritt ohne Diener bekommt Panzer = anteil × max. Leben, auf 5 gerundet. Fängt nur direkten Schaden, fällt im Zug des Bosses.", "anteil": 0.10, "_balancing": "2026-11-29: 0.15 auf 0.10, Mehrfachtreffer-Builds (Hagel) starben zu oft am Finale", "t": "Panzer: fängt Schläge ab, nicht Gift und Brand. Fällt, wenn er handelt.", "entwurf": true},
   "auftrag3": {
   "_doc": "Auftrag 3: Schalter je neuem System (docs/auftrag-3/01-regeln.md Abschnitt 6). false = das Spiel läuft genau wie ohne das System. Im Dev-Reiter TIEFE umschaltbar.",
