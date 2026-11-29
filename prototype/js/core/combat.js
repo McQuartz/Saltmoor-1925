@@ -9,10 +9,10 @@ function buildDeck(){return rs('kampf').shuffle(deckListe());}
 function mkEnemy(id,i){const f0=FOES[id];if(!f0)throw new Error('Unbekannter Gegner '+id);const f=f0.vorgaenger?vorgaengerDef(f0):f0;const d=S.depth;
  const st=S.stufe||0,ST2=RUN.stufen||{hp_je_stufe:0,atk_alle_n_stufen:99};
  // Wächter und Boss sind je Akt eigens ausgelegt und skalieren nicht mit der Tiefe, nur mit der Schwierigkeitsstufe
- const tief=(f.rang||'normal')==='normal'&&!f.ohne_tiefe;const sc=(tief?1+BAL.enemy_scaling.hp_per_depth*(d-1):1)*(1+ST2.hp_je_stufe*st),as=(tief?Math.floor((d-1)/BAL.enemy_scaling.atk_every_n_depths):0)+(st>=2?Math.floor(st/ST2.atk_alle_n_stufen):0);const hp=Math.round(f.hp*sc*(tief?(BAL.enemy_scaling.hp_faktor||1):f.rang==='boss'&&BAL.enemy_scaling.boss_faktor!=null?BAL.enemy_scaling.boss_faktor:(BAL.enemy_scaling.waechter_faktor||1)));
+ const tief=(f.rang||'normal')==='normal'&&!f.ohne_tiefe;const sc=(tief?1+BAL.enemy_scaling.hp_per_depth*(d-1):1)*(1+ST2.hp_je_stufe*st),as=(tief?Math.floor((d-1)/BAL.enemy_scaling.atk_every_n_depths):0)+(st>=2?Math.floor(st/ST2.atk_alle_n_stufen):0);const hp=Math.round(f.hp*sc*(tief?(BAL.enemy_scaling.hp_faktor||1):rangFaktor(f)));
  const r=rs('kampf');
  return{uid:++uidc,id,n:f.n,spr:f.spr||f.sprite||id,variant:f.variant,sprite:f.rang==='boss'?(f.sprite||null):f.varianten?r.pick(f.varianten):(f.sprite||null),rang:f.rang||'normal',weak:f.weak,hp,max:hp,block:0,str:0,burn:0,poison:0,weak2:0,
-  pi:f.rang==='boss'||f.rang==='waechter'?0:Math.floor(r.next()*f.pat.length),as,pat:f.pat.map(p=>({...p,v:p.t==='atk'?Math.max(1,Math.round(p.v*(BAL.enemy_scaling.atk_faktor||1)))+as:p.v})),besonders:f.besonders||null,kniff:f.kniff||null,kniffe:f.kniffe||null,pendel:!!f.pendel,vuln:0,phase:0,turns:0,stumm:!!f.stumm,...kniffMuster(f,as)};}
+  pi:f.rang==='boss'||f.rang==='waechter'?0:Math.floor(r.next()*f.pat.length),as,pat:f.pat.map(p=>({...p,v:p.t==='atk'?Math.max(1,Math.round(p.v*(BAL.enemy_scaling.atk_faktor||1)*atkAkt()))+as:p.v})),besonders:f.besonders||null,kniff:f.kniff||null,kniffe:f.kniffe||null,pendel:!!f.pendel,vuln:0,phase:0,turns:0,stumm:!!f.stumm,...kniffMuster(f,as)};}
 // „Der, der vor dir kam“ (Ufer unten): Figur und Items deines letzten verlorenen Runs (Meta), sonst eine Figur per Seed.
 // Sein Muster sind seine besten Karten, verstärkt (f.atk_faktor); die Beute ist eines seiner Items.
 function vorgaengerDef(f){const r=rs('kampf');let v=typeof Meta!=='undefined'&&!S.dev?Meta.get().vorgaenger:null;
@@ -29,6 +29,15 @@ function vorgaengerDef(f){const r=rs('kampf');let v=typeof Meta!=='undefined'&&!
  return{...f,n:`${f.n} (${job?job.n:'?'})`,pat,weak,vorgaengerJob:v.job};}
 // Kniff „ansage“: lädt n Züge (Absicht „lädt“), dann ein großer Schlag
 function kniffMuster(f,as){const k=f.kniff;if(!k||k.art!=='ansage')return{};const p=[];for(let i=0;i<(k.zuege||2);i++)p.push({t:'laedt',v:0});p.push({t:'atk',v:Math.round((k.v||20)*(BAL.enemy_scaling.atk_faktor||1))+as});return{pat:p,pi:0};}
+// Balancing 2026-11-29: Faktor auf das Leben von Elite, Wächter und Boss. Je Akt eigene Werte (elite_faktor_je_akt, waechter_faktor_je_akt),
+// sonst wie vorher waechter_faktor für Elite und Wächter, boss_faktor für das Finale.
+function rangFaktor(f){const E=BAL.enemy_scaling,a=Math.max(0,Math.min(4,S.akt||0));
+ if(f.rang==='boss'&&E.boss_faktor!=null)return E.boss_faktor;
+ if(f.rang==='elite'&&E.elite_faktor_je_akt)return E.elite_faktor_je_akt[a];
+ if(f.rang==='waechter'&&E.waechter_faktor_je_akt)return E.waechter_faktor_je_akt[a];
+ return E.waechter_faktor||1;}
+// Balancing 2026-11-29: Angriff je Akt (atk_faktor_je_akt), damit die späten Akte und das Finale wieder drohen
+function atkAkt(){const l=BAL.enemy_scaling.atk_faktor_je_akt;return l?(l[Math.max(0,Math.min(4,S.akt||0))]||1):1;}
 // Aufstellung: drei Tiefenreihen (0 hinten, 1 mitte, 2 vorne), per Seed mit etwas Zufall, Wächter/Boss vorne mittig
 function aufstellen(list){const r=rs('aufstellung');const n=list.length;
  const xs=n===1?[.5]:n===2?[.36,.64]:n===3?[.22,.5,.78]:[.14,.38,.62,.86];
@@ -99,7 +108,7 @@ function nachTod(e,brand){const k=e.kniff;
  if(k.was==='teilt'&&FOES[k.gegner||e.id]){for(let n=0;n<2&&S.enemies.filter(x=>x.hp>0).length<4;n++){const a=mkEnemy(k.gegner||e.id);a.hp=a.max=Math.max(4,Math.round(a.max/2));a.kniff=null;a.x=Math.min(.9,Math.max(.1,e.x+(n?.12:-.12)));a.reihe=e.reihe;if(typeof Hoeren!=='undefined')Hoeren.begrenzen([a]);S.enemies.push(a);Bus.emit('enemy_spawn',{e:a,why:`${e.n} teilt sich (Nachlass)`});}}
  if(k.was==='item'&&FOES[e.id].beute){S.sicheresBeute=FOES[e.id].beute;Bus.emit('toast',{a:'NACHLASS',b:`${e.n} hinterlässt etwas`});}}
 // Boss-Phasen (foes.json → besonders.art = phasen)
-function checkPhase(e){const b=e.besonders;if(!b||b.art!=='phasen')return;const q=e.hp/e.max;const want=b.bei.filter(x=>q<=x).length;if(want>e.phase){e.phase=want;const m=b.muster&&b.muster[want-1];if(m){e.pat=m.map(p=>({...p,v:p.t==='atk'?p.v+e.as:p.v}));e.pi=0;}
+function checkPhase(e){const b=e.besonders;if(!b||b.art!=='phasen')return;const q=e.hp/e.max;const want=b.bei.filter(x=>q<=x).length;if(want>e.phase){e.phase=want;const m=b.muster&&b.muster[want-1];if(m){e.pat=m.map(p=>({...p,v:p.t==='atk'?Math.max(1,Math.round(p.v*atkAkt()))+e.as:p.v}));e.pi=0;}
  const sp=b.sprites&&b.sprites[want-1],sw=(b.schwach||b.weak)&&(b.schwach||b.weak)[want-1];if(sp)e.sprite=sp;if(sw)e.weak=sw;
  Bus.emit('boss_phase',{e,phase:want,why:`${e.n} fällt unter ${Math.round(b.bei[want-1]*100)} % Leben: Phase ${want+1}`});}}
 function checkVictory(delay=900){if(DRY)return;if(!alive().length&&!busy&&S.phase==='fight'){busy=true;wait(delay,()=>{busy=false;fightWon();});}}

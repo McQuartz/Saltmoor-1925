@@ -120,7 +120,7 @@
   "giesser": {
    "art": "veraendert", "asche": true,
    "n": "Der Gießer", "biom": "glockengiesserei", "rang": "normal", "hp": 25, "weak": "W",
-   "pat": [{"t": "atk", "v": 8}, {"t": "blk", "v": 6}, {"t": "atk", "v": 4, "h": 2}],
+   "pat": [{"t": "atk", "v": 7}, {"t": "blk", "v": 6}, {"t": "atk", "v": 4, "h": 2}],
    "sprite": "giesser_a", "varianten": ["giesser_a", "giesser_b"],
    "konzept": "Der Meister, der 1641 die Glocken für St. Brendan goss: breit, gebeugt, im Lederschurz, mit dem Gießlöffel an einer langen Stange. Vor dem Gesicht eine Maske aus Lehm, die Form seines eigenen Gesichts; hinter den Augenlöchern steht flüssige Bronze.",
    "stimme": "grabwaechter",
@@ -152,7 +152,7 @@
   },
   "gussnaht": {
    "art": "veraendert",
-   "n": "Die Gussnaht", "biom": "glockengiesserei", "rang": "normal", "hp": 28, "weak": "B",
+   "n": "Die Gussnaht", "biom": "glockengiesserei", "rang": "normal", "hp": 24, "weak": "B",
    "pat": [{"t": "atk", "v": 4, "h": 2}, {"t": "blk", "v": 8}, {"t": "atk", "v": 7}],
    "sprite": "gussnaht_a", "varianten": ["gussnaht_a", "gussnaht_b"],
    "konzept": "Was in der Form stand, als die beiden Hälften zusammengesetzt wurden: der Länge nach eine Hälfte eines alten Mannes und eine Hälfte eines Kindes, aneinandergegossen. Die Naht glüht, aus ihr steht der Gussgrat als dünne Flosse über den Kopf.",

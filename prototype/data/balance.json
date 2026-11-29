@@ -21,7 +21,11 @@
   "atk_every_n_depths": 5,
   "hp_faktor": 1.15,
   "waechter_faktor": 1.5,
-  "boss_faktor": 1.2
+  "boss_faktor": 1.4,
+  "_doc_je_akt": "Balancing 2026-11-29 (Bericht EWvEsARtMvd6vXBaZZpWGh): Die Kurve fiel statt zu steigen (Tod Akt I 16 %, Akt V 4 %). Eliten und Wächter bekommen je Akt einen eigenen Faktor (Index = Akt), statt überall 1,5. Angriff aller Gegner je Akt (atk_faktor_je_akt), Finale boss_faktor 1,2 → 1,4.",
+  "elite_faktor_je_akt": [1.1, 1.25, 1.5, 1.7, 1.7],
+  "waechter_faktor_je_akt": [1.4, 1.4, 1.6, 1.7, 1.7],
+  "atk_faktor_je_akt": [1, 1, 1.08, 1.15, 1.3]
  },
  "encounters": {
   "_doc": "Ersetzt durch run.json (Gegnerzahl) und biomes.json (Gegner je Biom)."
