@@ -54,7 +54,7 @@
    {
     "n": "Harpunieren",
     "c": 2,
-    "atk": 9,
+    "atk": 11,
     "vuln": 2
    }
   ]
@@ -134,7 +134,7 @@
    {
     "n": "Hacken",
     "c": 2,
-    "atk": 10,
+    "atk": 12,
     "strip": true
    }
   ]
@@ -174,7 +174,7 @@
    {
     "n": "Aderlass",
     "c": 0,
-    "opfer": 2,
+    "opfer": 1,
     "atk": 6
    }
   ]
@@ -317,7 +317,7 @@
    {
     "n": "Faust",
     "c": 0,
-    "atk": 3,
+    "atk": 4,
     "eroeffnung": {
      "str": 1
     }
@@ -361,7 +361,7 @@
    {
     "n": "Blutzeichen",
     "c": 0,
-    "opfer": 2,
+    "opfer": 1,
     "en": 1
    }
   ]
@@ -504,7 +504,7 @@
    {
     "n": "Entzünden",
     "c": 0,
-    "burn": 2
+    "burn": 1
    }
   ]
  },

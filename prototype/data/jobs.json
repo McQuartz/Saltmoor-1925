@@ -127,7 +127,7 @@
   ],
   "bag": [
    "revolver",
-   "cap"
+   "cross"
   ],
   "hg": {
    "bible": [
@@ -137,7 +137,7 @@
     "ausweichen"
    ],
    "rosary": [
-    "abwarten"
+    "aufhebeln"
    ],
    "revolver": [
     "durchatmen"
@@ -179,7 +179,8 @@
    "lantern"
   ],
   "bag": [
-   "knife"
+   "knife",
+   "cap"
   ],
   "hg": {
    "revolver": [
@@ -283,7 +284,8 @@
    "lantern"
   ],
   "bag": [
-   "oilcoat"
+   "oilcoat",
+   "cap"
   ],
   "hg": {
    "bottle": [
@@ -334,7 +336,7 @@
    "oilcoat"
   ],
   "t": [
-   "lantern"
+   "salt"
   ],
   "bag": [
    "knife",
@@ -347,7 +349,7 @@
    "oilcoat": [
     "ausweichen"
    ],
-   "lantern": [
+   "salt": [
     "abwarten"
    ],
    "knife": [
