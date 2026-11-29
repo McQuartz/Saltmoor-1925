@@ -36,8 +36,8 @@ function rangFaktor(f){const E=BAL.enemy_scaling,a=Math.max(0,Math.min(4,S.akt||
  if(f.rang==='elite'&&E.elite_faktor_je_akt)return E.elite_faktor_je_akt[a];
  if(f.rang==='waechter'&&E.waechter_faktor_je_akt)return E.waechter_faktor_je_akt[a];
  return E.waechter_faktor||1;}
-// Balancing 2026-11-29: Angriff je Akt (atk_faktor_je_akt), damit die späten Akte und das Finale wieder drohen
-function atkAkt(){const l=BAL.enemy_scaling.atk_faktor_je_akt;return l?(l[Math.max(0,Math.min(4,S.akt||0))]||1):1;}
+// Balancing 2026-11-29: Angriff je Akt (atk_faktor_je_akt) und je Schwierigkeitsstufe (run.json stufen.atk_faktor_je_stufe), damit die späten Akte und das Finale wieder drohen
+function atkAkt(){const l=BAL.enemy_scaling.atk_faktor_je_akt;const st=RUN.stufen&&RUN.stufen.atk_faktor_je_stufe?1+RUN.stufen.atk_faktor_je_stufe*(S.stufe||0):1;return (l?(l[Math.max(0,Math.min(4,S.akt||0))]||1):1)*st;}
 // Aufstellung: drei Tiefenreihen (0 hinten, 1 mitte, 2 vorne), per Seed mit etwas Zufall, Wächter/Boss vorne mittig
 function aufstellen(list){const r=rs('aufstellung');const n=list.length;
  const xs=n===1?[.5]:n===2?[.36,.64]:n===3?[.22,.5,.78]:[.14,.38,.62,.86];
