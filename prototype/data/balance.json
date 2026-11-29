@@ -57,6 +57,8 @@
   "reliquie_preis": 140
  },
  "forge": {
+  "_doc_behalten": "Balancing 2026-11-29 (Spieltest F3): Verschmelzen behält Handgriffe, Seltenheit, Eigenschaften und gibt eine Kerbe dazu (höchstens 3). false = alte Regel.",
+  "behalten": true,
   "bump": 3,
   "max_stoffe": 2,
   "double_needs_reaction": true,
@@ -116,11 +118,14 @@
   "item_chance": 0,
   "schwer_item_chance": 1,
   "ueberspringen_gold": 10,
+  "_doc_passend": "Balancing 2026-11-29: so viele Plätze im Item-Angebot (schwerer Kampf, Krämer) tragen einen Hauptstoff deines Decks. Vorher 0: Build-Bots gewannen nicht öfter als der generische Bot.",
+  "passend_plaetze": 1,
   "_doc_vertiefen": "Spieltest 2026-11-10: Ein Handgriff, den du schon hast, wird beim erneuten Nehmen vertieft (keine neue Karte). Höchstens max_stufe. chance_je_akt: Wahrscheinlichkeit, dass ein Platz im Angebot ein Vertiefen ist (Index = Akt).",
   "vertiefen": {"max_stufe": 2, "chance_je_akt": [0.25, 0.45, 0.6, 0.7, 0.8]},
   "_doc_riskant": "Spieltest 2026-11-10: Ein Platz im Angebot kann ein seltener Handgriff mit Preis sein. chance_je_akt wie oben; preise: Auswahl, die der Seed zieht.",
   "riskant": {"chance_je_akt": [0.15, 0.4, 0.5, 0.55, 0.6], "preise": [{"art": "maxleben", "v": 5}, {"art": "gold", "v": 30}]}
  },
+ "dot": {"_doc": "Balancing 2026-11-29: Anteil des Brands, der nach jedem Ticken bleibt (vorher halbiert: 0,5). Brand-Builds starben in Akt IV und V.", "brand_rest": 0.67},
  "elite": {
   "_doc": "Zugabe: Chance, dass ein schwerer Kampf eine Elite des Bioms bringt (biom.elite / elite_dazu); sie ersetzt so viele normale Gegner",
   "chance": 0.5,

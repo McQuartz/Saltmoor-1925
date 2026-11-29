@@ -328,9 +328,9 @@ function endTurn(){
   if(i>=list.length){S.enemies.forEach(en=>{en.pi++;en.turns++;});if(typeof Wuerze!=='undefined')Wuerze.nachGegnerzug();specials();if(!alive().length){busy=false;checkVictory(700);return;}
    S.nachGegnerzug=true;Bus.emit('gegnerzug_ende',{why:'Die Gegner haben gehandelt; ihre neuen Absichten zeigen sich erst mit deinem Zug'});Bus.emit('changed');wait(380,()=>{busy=false;startTurn();});return;}
   const en=list[i++];if(en.hp<=0){step();return;}en.gehandelt=true;
-  // Brand tickt und halbiert sich (Eigenschaft brand_haelt: nur −1); Gift tickt und sinkt um 1 (gift_doppelt: tickt zweimal)
+  // Brand tickt und sinkt auf BAL.dot.brand_rest (Eigenschaft brand_haelt: nur −1); Gift tickt und sinkt um 1 (gift_doppelt: tickt zweimal)
   const giftMal=passive('gift_doppelt').length?2:1;const dot=en.burn+en.poison*giftMal;
-  if(dot){hit(en,dot,1,en.burn?'F':'V',`Brand ${en.burn} + Gift ${en.poison}${giftMal>1?' ×2':''} am Zugbeginn von ${en.n}`,{dot:true});if(en.burn)en.burn=passive('brand_haelt').length?en.burn-1:Math.floor(en.burn/2);if(en.poison)en.poison--;if(en.hp<=0){wait(450,step);return;}}
+  if(dot){hit(en,dot,1,en.burn?'F':'V',`Brand ${en.burn} + Gift ${en.poison}${giftMal>1?' ×2':''} am Zugbeginn von ${en.n}`,{dot:true});if(en.burn)en.burn=passive('brand_haelt').length?en.burn-1:Math.floor(en.burn*((BAL.dot&&BAL.dot.brand_rest)||.5)); /* Balancing 2026-11-29: Anteil des Brands, der bleibt */if(en.poison)en.poison--;if(en.hp<=0){wait(450,step);return;}}
   const it=en.pat[en.pi%en.pat.length];en.block=0;en.panzer=0;
   if(it.t==='atk'){if(en.kniff&&en.kniff.art==='brecher'&&S.block){Bus.emit('kniff',{e:en,why:`${en.n} zerbricht deinen Block (${S.block})`});S.block=0;}
    Bus.emit('enemy_lunge',{e:en});const W=BAL.wucht||{};const hits=it.h||1,halb=!!en.weak2;let nr=0,tot=0,abs=0;

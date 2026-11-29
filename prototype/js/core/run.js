@@ -72,7 +72,7 @@ function enterNode(o){S.node={art:o.art};const b=biom();const r=R(`knoten:${S.de
    if(typeof Farbe!=='undefined'&&Farbe.ereignisHier()){ev=EVENTS.find(e=>e.id==='farbe_brunnen');S.farbeGesehen=true;} // M8: der Brunnen, einmal je Run
    else if(typeof Wuerze!=='undefined'&&Wuerze.briefHier())ev=Wuerze.ereignis('falscher_brief'); // M11: Der falsche Brief
    S.stats.events=[...seen,ev.id];S.event=ev.id;S.phase='event';Bus.emit('event',{ev,why:`Ereignis „${ev.t}“ aus ${allg?'allgemein':b.kurz} per Seed`});break;}
-  case'kraemer':{const SH=BAL.shop;const o2=[...r.sample(dropPool(),SH.normal_items),...r.sample(rarePool(),SH.rare_items)];
+  case'kraemer':{const SH=BAL.shop;const o2=[...passendZiehen(r,dropPool(),SH.normal_items),...r.sample(rarePool(),SH.rare_items)];
    const hgA=handgriffAngebot(r,'mix',2).map(id=>({id,price:(HANDGRIFFE[id].rar==='selten'?SH.hg_preis_selten:SH.hg_preis)||40,sold:false}));
    const rel=r.chance(SH.reliquie_chance||.15)?reliquienPool():[];
    S.shop={items:o2.map(id=>({id,price:ITEMS[id].rare?SH.rare_price:r.int(SH.normal_price[0],SH.normal_price[1]),sold:false})),hg:hgA,heal:false,strike:false};
@@ -121,7 +121,7 @@ function fightWon(){const art=S.kampfArt;S.stats.kaempfe++;
  const hg=art==='waechter'?handgriffAngebot(r,'selten',blickB?4:3):handgriffAngebot(r,art==='schwer'?'mix':'gewoehnlich',blickB?2:1); // Spieltest 2026-11-10: ein Handgriff je Kampf
  let items=[];
  if(art==='waechter'||(S.spurenKampf&&S.spurenKampf.beute==='reliquie')){items=reliquienAngebot(r,3+glueck);} // M9: späte Spuren bringen eine Reliquie
- else if(art==='schwer'){if(r.chance(RW.schwer_item_chance??1)||blickB){items=r.sample(dropPool(),2+glueck);const rp=rarePool().filter(k=>!items.includes(k));items.push(...(rp.length?[r.pick(rp)]:r.sample(dropPool().filter(k=>!items.includes(k)),1)));}}
+ else if(art==='schwer'){if(r.chance(RW.schwer_item_chance??1)||blickB){items=passendZiehen(r,dropPool(),2+glueck);const rp=rarePool().filter(k=>!items.includes(k));items.push(...(rp.length?[r.pick(rp)]:r.sample(dropPool().filter(k=>!items.includes(k)),1)));}}
  else if(r.chance(RW.item_chance??.25)||blickB){items=r.sample(dropPool(),2+glueck);} // Spieltest 2026-11-10: Fund seltener, zusätzlich zum Handgriff
  // Gegner-Beute: kleine Chance auf das eigene Stück eines Gegners (Kniff „nachlass: item“ sicher)
  if(S.halbeBeute)items=[];
@@ -134,6 +134,11 @@ function fightWon(){const art=S.kampfArt;S.stats.kaempfe++;
  Bus.emit('reward',{gold:gd,items:pick,hg,why:`Belohnung: ${gd} Gold, Handgriffe ${hg.map(id=>HANDGRIFFE[id].n).join('/')}${pick.length?', Items '+pick.map(id=>ITEMS[id].n).join('/'):''}${art==='waechter'?' (Reliquien)':''}`});Bus.emit('changed');}
 // Fix 2 (Auftrag 3): Satz über der Beute. Erst der stärkste besiegte Gegner mit eigenem beute_satz, sonst die beute_saetze des Bioms,
 // sonst die Beute-Sätze der Gegner dieses Bioms (Grundbiome haben keine eigenen); per Seed, nie zweimal hintereinander derselbe. null = Ersatztext.
+// Balancing 2026-11-29: Builds wurden nicht belohnt (alle Build-Bots ≤ generisch). Ein Platz im Item-Angebot (schwerer Kampf, Krämer)
+// kommt aus Items, die einen Hauptstoff des Decks tragen (BAL.belohnung.passend_plaetze), der Rest wie bisher per Seed.
+function passendZiehen(r,pool,n){const k=Math.min(n,(BAL.belohnung&&BAL.belohnung.passend_plaetze)||0);if(!k||typeof hauptStoffe!=='function')return r.sample(pool,n);
+ const h=hauptStoffe();const p=pool.filter(id=>ITEMS[id]&&(ITEMS[id].st||[]).some(x=>h.includes(x)));const o=r.sample(p,Math.min(k,p.length));
+ o.push(...r.sample(pool.filter(id=>!o.includes(id)),n-o.length));return o;}
 function beuteSatzWaehlen(r){const vor=S.letzterBeuteSatz||null;const frei=l=>l.filter((x,i)=>x&&x!==vor&&l.indexOf(x)===i);
  const g=frei([...S.enemies].sort((a,b)=>(b.max||0)-(a.max||0)).map(e=>FOES[e.id]&&FOES[e.id].beute_satz));
  const B=biom();let satz=g[0]||null;
@@ -216,8 +221,15 @@ function forgePreview(){const[a,b]=S.bench;if(!a||!b)return null;const A=def(a),
  const bump=c=>{const n={...c};['atk','blk','heal','poison','burn'].forEach(q=>{if(n[q])n[q]+=F.bump;});return n;};
  return{n:name,a:A.a,st,same,hp:(A.hp||0)+(B.hp||0),spr:A.spr,cards:[...A.cards,...B.cards].map(bump),bases:[...(A.bases||[a.id]),...(B.bases||[b.id])],base,lvl,rx};}
 function forge(){if(S.forged||S.phase!=='werkstatt')return;const p=forgePreview();if(!p||p.err){Bus.emit('bad',{});return;}
- const id='m'+(++uidc)+'_'+S.depth;const nd={n:p.n,a:p.a,st:p.st,hp:p.hp,spr:p.spr,cards:p.cards,bases:p.bases,base:p.base,lvl:p.lvl};ITEMS[id]=nd;S.custom[id]=nd;
- S.bench=[{uid:++uidc,id},null];S.forged=true;netzTat('schmieden');Bus.emit('forged',{name:p.n,why:`Werkstatt: ${p.same?'Stufe':'Doppel-Item'} ${p.n}`});log(`Verschmolzen: ${p.n}`);
+ const id='m'+(++uidc)+'_'+S.depth;const nd={n:p.n,a:p.a,st:p.st,hp:p.hp,spr:p.spr,cards:p.cards,bases:p.bases,base:p.base,lvl:p.lvl};
+ // Balancing 2026-11-29 (Spieltest F3): Verschmelzen zerstörte Handgriffe, Kerben, Seltenheit und Eigenschaften. Jetzt behält das neue Item
+ // die höhere Seltenheit, die Eigenschaften (erst A, sonst B), eine Kerbe mehr als das bessere der beiden (höchstens 3) und die Handgriffe beider, soweit Kerben frei sind.
+ const [ia,ib]=S.bench,A=def(ia),B=def(ib);const R3=['gewoehnlich','selten','reliquie'];const kb=BAL.forge.behalten!==false;
+ if(kb){nd.rar=R3[Math.max(R3.indexOf(rarOf(A)),R3.indexOf(rarOf(B)))];if(A.eigen||B.eigen)nd.eigen=A.eigen||B.eigen;if(A.passiv||B.passiv)nd.passiv=A.passiv||B.passiv;
+  nd.fest_hg=[...new Set([...(A.fest_hg||[]),...(B.fest_hg||[])])];nd.kerben=Math.min(3,Math.max(kerbenVon(ia),kerbenVon(ib))+1);}
+ ITEMS[id]=nd;S.custom[id]=nd;const neu={uid:++uidc,id};
+ if(kb){neu.hg=[...new Set([...nd.fest_hg,...hgVon(ia),...hgVon(ib)])].slice(0,nd.kerben);const tief={...(ia.tief||{}),...(ib.tief||{})};if(Object.keys(tief).length)neu.tief=tief;}
+ S.bench=[neu,null];S.forged=true;netzTat('schmieden');Bus.emit('forged',{name:p.n,why:`Werkstatt: ${p.same?'Stufe':'Doppel-Item'} ${p.n}`});log(`Verschmolzen: ${p.n}`);
  p.rx.forEach(r=>{if(!S.disc.has(r.n)){S.disc.add(r.n);log(`Reaktion entdeckt: ${r.n}`);}});Bus.emit('changed');}
 function leaveBench(){for(let i=0;i<2;i++){const it=S.bench[i];if(it){const j=S.bag.indexOf(null);if(j<0){Bus.emit('bad',{a:'KEIN PLATZ',b:'Nimm die Items von der Werkbank erst weg.'});return false;}S.bag[j]=it;S.bench[i]=null;}}return true;}
 function leaveNode(){if(!leaveBench())return;S.wsModus=null;finishNode();}
