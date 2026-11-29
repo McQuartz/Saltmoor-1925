@@ -394,7 +394,6 @@
    "candle"
   ],
   "bag": [
-   "dagger",
    "woolcoat"
   ],
   "hg": {
@@ -406,9 +405,6 @@
    ],
    "candle": [
     "abwarten"
-   ],
-   "dagger": [
-    "durchatmen"
    ]
   },
   "koerper": {
@@ -448,18 +444,13 @@
   "t": [
    "salt"
   ],
-  "bag": [
-   "boots"
-  ],
+  "bag": [],
   "hg": {
    "poker": [
     "stossen"
    ],
    "salt": [
     "abwarten"
-   ],
-   "boots": [
-    "durchatmen"
    ],
    "officercoat": [
     "ausweichen"
