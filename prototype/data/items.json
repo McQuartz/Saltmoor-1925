@@ -34,7 +34,7 @@
    {
     "n": "Stechen",
     "c": 0,
-    "atk": 2,
+    "atk": 3,
     "h": 2
    }
   ]
@@ -53,8 +53,8 @@
   "cards": [
    {
     "n": "Harpunieren",
-    "c": 2,
-    "atk": 11,
+    "c": 1,
+    "atk": 8,
     "vuln": 2
    }
   ]
@@ -94,7 +94,7 @@
    {
     "n": "Pfanne hoch",
     "c": 1,
-    "blk": 6,
+    "blk": 8,
     "weak": 1
    }
   ]
@@ -154,8 +154,8 @@
    {
     "n": "Graben",
     "c": 1,
-    "atk": 4,
-    "blk": 4
+    "atk": 5,
+    "blk": 5
    }
   ]
  },

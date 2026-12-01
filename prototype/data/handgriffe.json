@@ -267,7 +267,7 @@
   "sickern": {
    "n": "Sickern",
    "c": 1,
-   "poison": 3,
+   "poison": 4,
    "behalten": true,
    "sonder": {
     "art": "zugende_hand",
@@ -319,7 +319,7 @@
   "spucken": {
    "n": "Spucken",
    "c": 0,
-   "poison": 4,
+   "poison": 5,
    "build": "brackwasser",
    "rar": "gewoehnlich",
    "stoffe": [
@@ -424,7 +424,7 @@
   "standhalten": {
    "n": "Standhalten",
    "c": 1,
-   "blk": 6,
+   "blk": 8,
    "behalten": true,
    "build": "bollwerk",
    "rar": "gewoehnlich",
@@ -492,7 +492,7 @@
   "kniefall": {
    "n": "Kniefall",
    "c": 1,
-   "blk": 4,
+   "blk": 5,
    "sonder": {
     "art": "fx",
     "fx": [
@@ -857,7 +857,7 @@
   "zweimal": {
    "n": "Zweimal",
    "c": 1,
-   "atk": 3,
+   "atk": 4,
    "h": 2,
    "build": "hagel",
    "rar": "gewoehnlich",
