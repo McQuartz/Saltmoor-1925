@@ -29,7 +29,8 @@
   "elite_faktor_je_akt": [1.1, 1.25, 1.5, 1.7, 1.7],
   "waechter_faktor_je_akt": [1.4, 1.4, 1.6, 1.7, 1.7],
   "_doc_feinschliff": "Balancing 2026-11-29, Feinschliff: Standard-Bot lag nach allen Fixes bei 51 %, Ziel 35–45 %. Angriff je Akt +12 % (vorher 1 / 1 / 1,08 / 1,15 / 1,3). Mehr Leben half nicht, längere Kämpfe bauen Reaktionen auf.",
-  "atk_faktor_je_akt": [1.12, 1.14, 1.18, 1.26, 1.42]
+  "_doc_atk_2026_12": "Balancing 2026-12-01: mit weniger Heilung nach Siegen Angriff in Akt I bis III leicht gesenkt, in Akt V leicht erhöht (vorher 1,12 / 1,14 / 1,18 / 1,26 / 1,42). Akt V war mit 84 % Siegchance zu sicher.",
+  "atk_faktor_je_akt": [1.07, 1.09, 1.15, 1.26, 1.47]
  },
  "encounters": {
   "_doc": "Ersetzt durch run.json (Gegnerzahl) und biomes.json (Gegner je Biom)."
