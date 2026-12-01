@@ -179,11 +179,11 @@
   "zwillinge": {
    "art": "mensch",
    "n": "Die Zwillinge", "biom": "waisenhaus", "rang": "normal", "hp": 28, "weak": "L",
-   "pat": [{"t": "atk", "v": 5, "h": 2}, {"t": "atk", "v": 10}, {"t": "blk", "v": 6}],
+   "pat": [{"t": "atk", "v": 5, "h": 2}, {"t": "atk", "v": 8}, {"t": "blk", "v": 6}],
    "sprite": "zwillinge_a", "varianten": ["zwillinge_a", "zwillinge_b"],
    "konzept": "Zwei Mädchen, gleich groß, gleich gekämmt, das Haar nass bis zur Hüfte, Hand in Hand; 1913 kamen sie zusammen ins Haus, Bett 17 und Bett 18. Das Licht wirft nur einen Schatten, und der Schatten hat zwei Köpfe.",
    "stimme": "schatten",
-   "kniff": {"art": "dornen", "v": 3, "why": "Was du der einen tust, tut die andere dir."},
+   "kniff": {"art": "dornen", "v": 2, "why": "Was du der einen tust, tut die andere dir."},
    "beute": null, "beute_satz": "Sie lassen einander nicht los, auch jetzt nicht. Der Schatten bleibt noch liegen, als sie fort sind, und dann steht er auf.",
    "quelle": "skript"
   },

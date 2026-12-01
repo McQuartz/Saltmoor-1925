@@ -20,7 +20,6 @@
    "salt"
   ],
   "bag": [
-   "knife",
    "cap"
   ],
   "hg": {
@@ -32,9 +31,6 @@
    ],
    "salt": [
     "abwarten"
-   ],
-   "knife": [
-    "durchatmen"
    ]
   },
   "koerper": {
@@ -127,7 +123,7 @@
   ],
   "bag": [
    "revolver",
-   "cap"
+   "boots"
   ],
   "hg": {
    "bible": [
@@ -137,7 +133,7 @@
     "ausweichen"
    ],
    "rosary": [
-    "abwarten"
+    "aufhebeln"
    ],
    "revolver": [
     "durchatmen"
@@ -179,7 +175,8 @@
    "lantern"
   ],
   "bag": [
-   "knife"
+   "knife",
+   "cap"
   ],
   "hg": {
    "revolver": [
@@ -283,7 +280,8 @@
    "lantern"
   ],
   "bag": [
-   "oilcoat"
+   "oilcoat",
+   "cap"
   ],
   "hg": {
    "bottle": [
@@ -334,7 +332,7 @@
    "oilcoat"
   ],
   "t": [
-   "lantern"
+   "salt"
   ],
   "bag": [
    "knife",
@@ -347,7 +345,7 @@
    "oilcoat": [
     "ausweichen"
    ],
-   "lantern": [
+   "salt": [
     "abwarten"
    ],
    "knife": [
@@ -392,7 +390,6 @@
    "candle"
   ],
   "bag": [
-   "dagger",
    "woolcoat"
   ],
   "hg": {
@@ -404,9 +401,6 @@
    ],
    "candle": [
     "abwarten"
-   ],
-   "dagger": [
-    "durchatmen"
    ]
   },
   "koerper": {
@@ -446,18 +440,13 @@
   "t": [
    "salt"
   ],
-  "bag": [
-   "boots"
-  ],
+  "bag": [],
   "hg": {
    "poker": [
     "stossen"
    ],
    "salt": [
     "abwarten"
-   ],
-   "boots": [
-    "durchatmen"
    ],
    "officercoat": [
     "ausweichen"

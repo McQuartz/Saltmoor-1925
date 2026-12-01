@@ -34,7 +34,7 @@
    {
     "n": "Stechen",
     "c": 0,
-    "atk": 2,
+    "atk": 3,
     "h": 2
    }
   ]
@@ -53,8 +53,8 @@
   "cards": [
    {
     "n": "Harpunieren",
-    "c": 2,
-    "atk": 9,
+    "c": 1,
+    "atk": 8,
     "vuln": 2
    }
   ]
@@ -94,7 +94,7 @@
    {
     "n": "Pfanne hoch",
     "c": 1,
-    "blk": 6,
+    "blk": 8,
     "weak": 1
    }
   ]
@@ -134,7 +134,7 @@
    {
     "n": "Hacken",
     "c": 2,
-    "atk": 10,
+    "atk": 12,
     "strip": true
    }
   ]
@@ -154,8 +154,8 @@
    {
     "n": "Graben",
     "c": 1,
-    "atk": 4,
-    "blk": 4
+    "atk": 5,
+    "blk": 5
    }
   ]
  },
@@ -174,7 +174,7 @@
    {
     "n": "Aderlass",
     "c": 0,
-    "opfer": 2,
+    "opfer": 1,
     "atk": 6
    }
   ]
@@ -317,7 +317,7 @@
    {
     "n": "Faust",
     "c": 0,
-    "atk": 3,
+    "atk": 4,
     "eroeffnung": {
      "str": 1
     }
@@ -341,7 +341,7 @@
     "n": "Trauern",
     "c": 1,
     "blk": 4,
-    "heal": 3
+    "heal": 2
    }
   ]
  },
@@ -361,7 +361,7 @@
    {
     "n": "Blutzeichen",
     "c": 0,
-    "opfer": 2,
+    "opfer": 1,
     "en": 1
    }
   ]
@@ -460,7 +460,7 @@
    {
     "n": "Lauschen",
     "c": 1,
-    "poison": 3,
+    "poison": 4,
     "draw": 1
    }
   ]
@@ -504,7 +504,7 @@
    {
     "n": "Entzünden",
     "c": 0,
-    "burn": 2
+    "burn": 1
    }
   ]
  },
@@ -523,7 +523,7 @@
    {
     "n": "Kreuz zeigen",
     "c": 1,
-    "atk": 5,
+    "atk": 7,
     "blk": 3
    }
   ]
@@ -749,7 +749,7 @@
     "c": 2,
     "atk": 4,
     "all": true,
-    "poison": 3
+    "poison": 5
    }
   ]
  },
@@ -1276,7 +1276,7 @@
      "op": "status",
      "to": "all",
      "status": "poison",
-     "v": 3
+     "v": 4
     }
    ]
   },
@@ -1285,7 +1285,7 @@
    {
     "n": "Ring drehen",
     "c": 1,
-    "poison": 3,
+    "poison": 4,
     "behalten": true
    }
   ]
@@ -1994,7 +1994,7 @@
    {
     "n": "Schwelen",
     "c": 1,
-    "poison": 4,
+    "poison": 5,
     "blk": 3
    }
   ]

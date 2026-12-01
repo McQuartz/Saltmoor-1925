@@ -267,7 +267,7 @@
   "sickern": {
    "n": "Sickern",
    "c": 1,
-   "poison": 2,
+   "poison": 4,
    "behalten": true,
    "sonder": {
     "art": "zugende_hand",
@@ -291,7 +291,7 @@
   "ansteckung": {
    "n": "Ansteckung",
    "c": 1,
-   "poison": 4,
+   "poison": 6,
    "sonder": {
     "art": "gift_wandert"
    },
@@ -319,7 +319,7 @@
   "spucken": {
    "n": "Spucken",
    "c": 0,
-   "poison": 2,
+   "poison": 5,
    "build": "brackwasser",
    "rar": "gewoehnlich",
    "stoffe": [
@@ -331,7 +331,7 @@
   "umruehren": {
    "n": "Umrühren",
    "c": 0,
-   "poison": 1,
+   "poison": 2,
    "draw": 1,
    "build": "brackwasser",
    "rar": "gewoehnlich",
@@ -344,7 +344,7 @@
   "schlick": {
    "n": "Schlick werfen",
    "c": 1,
-   "poison": 2,
+   "poison": 4,
    "weak": 1,
    "build": "brackwasser",
    "rar": "gewoehnlich",
@@ -357,7 +357,7 @@
   "bodensatz": {
    "n": "Bodensatz",
    "c": 1,
-   "poison": 3,
+   "poison": 5,
    "draw": 1,
    "build": "brackwasser",
    "rar": "gewoehnlich",
@@ -369,7 +369,7 @@
   },
   "faulen_lassen": {
    "n": "Faulen lassen",
-   "c": 2,
+   "c": 1,
    "ziel": true,
    "sonder": {
     "art": "gift_verdoppeln"
@@ -424,7 +424,7 @@
   "standhalten": {
    "n": "Standhalten",
    "c": 1,
-   "blk": 6,
+   "blk": 8,
    "behalten": true,
    "build": "bollwerk",
    "rar": "gewoehnlich",
@@ -492,7 +492,7 @@
   "kniefall": {
    "n": "Kniefall",
    "c": 1,
-   "blk": 4,
+   "blk": 5,
    "sonder": {
     "art": "fx",
     "fx": [
@@ -857,7 +857,7 @@
   "zweimal": {
    "n": "Zweimal",
    "c": 1,
-   "atk": 3,
+   "atk": 4,
    "h": 2,
    "build": "hagel",
    "rar": "gewoehnlich",

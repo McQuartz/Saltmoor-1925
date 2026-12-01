@@ -20,7 +20,7 @@ const Blick={
  // Die Wahl: true = Hinsehen. Gilt für den ganzen Kampf.
  waehlen(ja){if(!S.blickWahl)return false;S.blickWahl=false;S.hinsehen=!!ja;
   if(ja){if(S.kampfArt==='waechter')this.waechterZusatz();else this.gesehenerDazu();
-   Bus.emit('blick',{ja:true,why:'Hinsehen: alle Absichten offen, die Dinge sehen dich auch'});}
+   Bus.emit('blick',{ja:true,why:'Hinsehen: alle Absichten offen, die Dinge sehen dich auch'});if(typeof Tiefe!=='undefined'&&Tiefe.blick)Tiefe.blick();}
   else{Bus.emit('blick',{ja:false,why:'Nicht hinsehen'});this.schatten();}
   Bus.emit('changed');return true;},
  // Normaler und schwerer Kampf: ein Gesehener kommt dazu (höchstens vier Gegner)
