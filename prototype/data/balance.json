@@ -133,7 +133,7 @@
   "_doc_riskant": "Spieltest 2026-11-10: Ein Platz im Angebot kann ein seltener Handgriff mit Preis sein. chance_je_akt wie oben; preise: Auswahl, die der Seed zieht.",
   "riskant": {"chance_je_akt": [0.15, 0.4, 0.5, 0.55, 0.6], "preise": [{"art": "maxleben", "v": 5}, {"art": "gold", "v": 30}]}
  },
- "dot": {"_doc": "Balancing 2026-11-29: Anteil des Brands, der nach jedem Ticken bleibt (vorher halbiert: 0,5). Brand-Builds starben in Akt IV und V.", "brand_rest": 0.67},
+ "dot": {"_doc": "Balancing 2026-11-29: Anteil des Brands, der nach jedem Ticken bleibt (vorher halbiert: 0,5). Brand-Builds starben in Akt IV und V.", "brand_rest": 0.5, "_brand_2026_12": "Balancing 2026-12-01: 0,67 zurück auf 0,5. Glutnest war mit über 70 % Siegen der stärkste Archetyp."},
  "elite": {
   "_doc": "Zugabe: Chance, dass ein schwerer Kampf eine Elite des Bioms bringt (biom.elite / elite_dazu); sie ersetzt so viele normale Gegner",
   "chance": 0.5,

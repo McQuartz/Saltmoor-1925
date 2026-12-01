@@ -20,7 +20,6 @@
    "salt"
   ],
   "bag": [
-   "knife",
    "cap"
   ],
   "hg": {
@@ -32,9 +31,6 @@
    ],
    "salt": [
     "abwarten"
-   ],
-   "knife": [
-    "durchatmen"
    ]
   },
   "koerper": {
@@ -127,7 +123,7 @@
   ],
   "bag": [
    "revolver",
-   "cross"
+   "boots"
   ],
   "hg": {
    "bible": [
